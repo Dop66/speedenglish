@@ -4,87 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SpeedEnglish</title>
+<meta name="description" content="Jogo para praticar inglês: traduza a palavra antes do tempo acabar. Sozinho, no mesmo aparelho ou online com até 4 jogadores.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
-<style>
-:root,:root[data-theme]{color-scheme:light;--bg:#ffd23f;--ink:#12235b;--card:#fff;--soft:#fff6cf;--line:#12235b;--red:#e8352c;--ok:#0c9a5b;--mut:#4a5683}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-h1,h2,.disp{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
-.wrap{max-width:860px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px) 48px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.logo{font-size:clamp(30px,5vw,44px)}.logo b{color:var(--red);font-weight:400}
-.box{background:var(--card);border:3px solid var(--line);border-radius:22px;box-shadow:6px 6px 0 var(--line);padding:clamp(16px,3vw,28px)}
-button,input{font:inherit;color:inherit}
-.btn{min-height:48px;padding:10px 22px;border:3px solid var(--line);border-radius:14px;background:var(--card);font-weight:900;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:transform .08s}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
-.btn.go{background:var(--red);color:#fff;font-size:20px}
-.btn.sm{min-height:44px;padding:6px 14px;font-size:15px}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.sec{margin-top:22px}.sec h2{font-size:24px;margin-bottom:10px}
-.hint{color:var(--mut);font-size:15px;margin:0 0 10px}
-.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
-.pin{display:flex;align-items:center;gap:8px;border:3px solid var(--line);border-radius:14px;padding:4px 6px 4px 10px;background:var(--soft)}
-.pin i{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid var(--line)}
-.pin input{border:0;background:none;width:100%;font-size:17px;font-weight:700;padding:8px 0}
-.pin input:focus{outline:none}.pin:focus-within{outline:3px solid var(--red)}
-.pin button{border:0;background:none;font-size:22px;cursor:pointer;width:40px;height:40px;border-radius:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:8px 16px;border:3px solid var(--line);border-radius:999px;background:var(--soft);font-weight:800;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.chip small{font-weight:600;opacity:.7}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:26px}
-/* jogo */
-.turn{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;margin-bottom:10px}
-.turn i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
-.stage{position:relative;text-align:center;padding:clamp(22px,4vw,40px) 16px 26px;overflow:hidden}
-.cat{display:inline-block;font-weight:900;font-size:14px;padding:3px 12px;border-radius:999px;background:var(--bg);border:2px solid var(--line)}
-.word{font-size:clamp(40px,9vw,78px);margin:18px 0 6px;text-wrap:balance;overflow-wrap:anywhere}
-.fuse{height:16px;border:3px solid var(--line);border-radius:999px;overflow:hidden;background:var(--soft);margin:16px auto 20px;max-width:560px}
-.fuse div{height:100%;width:100%;background:var(--ok);transform-origin:left;border-radius:999px}
-.fuse.hot div{background:var(--red)}
-.ans{display:flex;gap:10px;max-width:560px;margin:0 auto}
-.ans input{flex:1;min-height:58px;font-size:24px;font-weight:800;text-align:center;border:3px solid var(--line);border-radius:14px;background:var(--soft);padding:6px 12px}
-.ans input{border-color:var(--pc,var(--line))}.ans input:focus{outline:none;border-color:var(--pc,var(--red))}.ans .go{background:var(--pc,var(--red))}
-.badge{padding:6px 14px;border:3px solid var(--line);border-radius:999px;background:var(--soft);font-weight:800;font-size:15px}.hd{display:flex;gap:10px;align-items:center}
-.msg{min-height:34px;margin-top:14px;font-weight:800;font-size:19px}
-.msg.ok{color:var(--ok)}.msg.bad{color:var(--red)}
-.shake{animation:sh .35s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.flash{position:absolute;inset:0;display:grid;place-items:center;background:var(--card);font-size:clamp(34px,7vw,60px);z-index:2;text-align:center;padding:16px}
-.flash small{display:block;font-family:Nunito,sans-serif;font-size:18px;font-weight:700;color:var(--mut);margin-top:8px}
-.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:20px}
-.pl{border:3px solid var(--line);border-radius:16px;padding:10px 14px;background:var(--card);display:grid;gap:2px}
-.pl.now{box-shadow:0 0 0 4px var(--pc)}.pl.out{opacity:.4}
-.pl b{display:flex;align-items:center;gap:8px;font-size:17px}.pl b i{width:14px;height:14px;border-radius:50%;background:var(--pc);border:2px solid var(--line);flex:none}
-.pl b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pts{font-family:"Lilita One",sans-serif;font-size:28px;text-align:right;font-variant-numeric:tabular-nums}
-.hearts{display:flex;gap:3px}.hearts svg{width:20px;height:20px}
-.tools{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:16px}
-/* fim */
-.win{text-align:center}.win h2{font-size:clamp(36px,7vw,56px);margin:6px 0}
-.rank{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
-.rank li{display:flex;justify-content:space-between;gap:10px;border:3px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--soft);font-weight:800}
-table{width:100%;border-collapse:collapse;margin-top:8px}td,th{text-align:left;padding:8px 6px;border-bottom:2px solid color-mix(in srgb,var(--line) 20%,transparent)}
-th{font-size:14px;color:var(--mut)}
-[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.shake{animation:none}}
-@media(max-width:600px){.ans{flex-direction:column}.word{margin-top:12px}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
-<header><h1 class="logo">Speed<b>English</b></h1><div class="hd"><span class="badge" id="rnd" hidden></span><button class="btn sm" id="snd" aria-pressed="true">Som: ligado</button></div></header>
+<header>
+  <button class="logo disp" id="logo" aria-label="Voltar ao início">Speed<b>English</b></button>
+  <div class="hd"><span class="badge" id="rnd" hidden></span><button class="btn sm" id="snd" aria-pressed="true">Som: ligado</button></div>
+</header>
 
-<section id="setup" class="box">
-  <div class="sec" style="margin-top:0"><h2>Jogadores</h2><p class="hint">De 2 a 4 pessoas, revezando no mesmo aparelho.</p>
-    <div class="players" id="plist"></div>
-    <div style="margin-top:10px"><button class="btn sm" id="addp">+ Adicionar jogador</button></div></div>
-  <div class="sec"><h2>Categorias</h2><p class="hint">Escolha uma ou mais.</p><div class="chips" id="cats"></div></div>
-  <div class="sec"><h2>Velocidade</h2><div class="chips" id="speed"></div><p class="hint" style="margin-top:8px">O tempo diminui um pouco a cada rodada.</p></div>
-  <div class="sec"><h2>Vidas</h2><div class="chips" id="lives"></div></div>
-  <div class="row"><span class="hint" id="serr" style="margin:0"></span><button class="btn go" id="start">Começar partida</button></div>
+<!-- início -->
+<section id="home" class="box">
+  <label class="sec" style="display:block"><h2>Seu nome</h2>
+    <input class="field" id="myname" maxlength="16" placeholder="Como você quer ser chamado?" autocomplete="nickname"></label>
+  <div class="modes">
+    <button class="mode" data-go="solo"><h3>Treinar sozinho</h3><span>Sem pressa de adversário: acerte o máximo antes de perder as vidas.</span></button>
+    <button class="mode hot" data-go="host"><h3>Criar sala online</h3><span>Gere um código e chame até 3 amigos, cada um no seu aparelho.</span></button>
+    <div class="mode" style="cursor:default"><h3>Entrar numa sala</h3><span>Digite o código que seu amigo passou.</span>
+      <form class="join" id="joinf"><input class="field" id="joincode" maxlength="5" placeholder="CÓDIGO" aria-label="Código da sala" autocomplete="off"><button class="btn">Entrar</button></form></div>
+    <button class="mode" data-go="local"><h3>Mesmo aparelho</h3><span>De 2 a 4 pessoas revezando no mesmo computador ou celular.</span></button>
+    <button class="mode" data-go="gloss"><h3>Meu glossário</h3><span id="glcount">As palavras que você errar aparecem aqui, com tradução e explicação.</span></button>
+  </div>
+  <p class="hint" id="homeerr" style="margin:14px 0 0" aria-live="polite"></p>
 </section>
 
+<!-- configuração (solo, mesmo aparelho) -->
+<section id="setup" class="box" hidden>
+  <div class="sec" id="plsec"><h2>Jogadores</h2><p class="hint">De 2 a 4 pessoas, revezando no mesmo aparelho.</p>
+    <div class="players" id="plist"></div>
+    <div style="margin-top:10px"><button class="btn sm" id="addp">+ Adicionar jogador</button></div></div>
+  <div id="cfgbox">
+    <div class="sec"><h2>Categorias</h2><p class="hint">Escolha uma ou mais.</p><div class="chips" id="cats"></div></div>
+    <div class="sec"><h2>Velocidade</h2><div class="chips" id="speed"></div><p class="hint" style="margin-top:8px">O tempo diminui um pouco a cada rodada.</p></div>
+    <div class="sec"><h2>Vidas</h2><div class="chips" id="lives"></div></div>
+  </div>
+  <div class="row"><button class="btn" data-back>Voltar</button><span class="hint" id="serr" style="margin:0"></span><button class="btn go" id="start">Começar</button></div>
+</section>
+
+<!-- sala de espera online -->
+<section id="lobby" class="box" hidden>
+  <p class="hint" style="margin:0">Código da sala</p>
+  <div class="code" id="lcode">·····</div>
+  <div class="row" style="margin-top:12px;justify-content:flex-start"><button class="btn sm" id="copylink">Copiar link de convite</button><span class="hint" id="lstat" style="margin:0" aria-live="polite"></span></div>
+  <div class="sec"><h2>Jogadores <span id="lcount"></span></h2><ul class="lob" id="lplayers" style="padding:0"></ul></div>
+  <div id="lcfg"></div>
+  <p class="hint" id="lsum" style="margin-top:16px"></p>
+  <div class="row"><button class="btn" id="leave">Sair da sala</button><button class="btn go" id="lstart">Começar partida</button></div>
+</section>
+
+<!-- partida -->
 <section id="game" hidden>
   <div class="turn" id="turn"></div>
   <div class="box stage" id="stage">
@@ -93,7 +64,7 @@ th{font-size:14px;color:var(--mut)}
     <div class="fuse" id="fuse"><div id="bar"></div></div>
     <form class="ans" id="form" autocomplete="off">
       <input id="inp" placeholder="Escreva em inglês…" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Tradução em inglês">
-      <button class="btn go">OK</button>
+      <button class="btn go" id="okb">OK</button>
     </form>
     <div class="msg" id="msg" aria-live="polite"></div>
     <div class="flash disp" id="flash" hidden></div>
@@ -102,138 +73,25 @@ th{font-size:14px;color:var(--mut)}
   <div class="tools"><button class="btn sm" id="pass">Passar (perde 1 vida)</button><button class="btn sm" id="quit">Encerrar partida</button></div>
 </section>
 
+<!-- fim -->
 <section id="end" class="box" hidden>
-  <div class="win"><p class="hint" style="margin:0">Fim de jogo</p><h2 id="wname"></h2><ol class="rank" id="rank"></ol></div>
-  <div class="sec" id="studyw"><h2>Para estudar</h2><p class="hint">Palavras que alguém errou ou deixou passar nesta partida.</p>
+  <div class="win"><p class="hint" style="margin:0" id="etitle">Fim de jogo</p><h2 id="wname"></h2><ol class="rank" id="rank"></ol></div>
+  <div class="sec" id="studyw"><h2>Para estudar</h2><p class="hint">Palavras erradas nesta partida. As suas foram para o glossário.</p>
     <table><thead><tr><th>Português</th><th>Inglês</th><th>Quem errou</th></tr></thead><tbody id="study"></tbody></table></div>
-  <div class="row"><button class="btn" id="menu">Mudar configurações</button><button class="btn go" id="again">Jogar de novo</button></div>
+  <div class="row"><button class="btn" id="tohome">Início</button><button class="btn" id="togl">Ver glossário</button><button class="btn go" id="again">Jogar de novo</button></div>
+</section>
+
+<!-- glossário -->
+<section id="gloss" class="box" hidden>
+  <h2 style="font-size:32px">Meu glossário</h2>
+  <p class="hint" style="margin-top:6px">Palavras que você errou ou deixou passar, da mais recente para a mais antiga. Fica salvo neste navegador.</p>
+  <div class="row" style="margin-top:12px"><input class="field" id="gsearch" placeholder="Buscar em português ou inglês" style="flex:1 1 260px" aria-label="Buscar no glossário"><button class="btn go" id="gtrain">Treinar estas palavras</button></div>
+  <div class="gl" id="glist"></div>
+  <div class="row"><button class="btn" data-back>Voltar</button></div>
 </section>
 </div>
-
-<script>
-{
-const W={
-"Adjetivos":"grande=big|large;pequeno=small|little;rápido=fast|quick;lento=slow;feliz=happy;triste=sad;bonito=beautiful|pretty|handsome;feio=ugly;quente=hot|warm;frio=cold;novo=new|young;velho=old;alto=tall|high;baixo=short|low;forte=strong;fraco=weak;rico=rich|wealthy;pobre=poor;limpo=clean;sujo=dirty;fácil=easy;difícil=hard|difficult;cheio=full;vazio=empty;barato=cheap;caro=expensive;cansado=tired;bravo=angry|mad;engraçado=funny;inteligente=smart|intelligent|clever;pesado=heavy;leve=light;escuro=dark;molhado=wet;seco=dry;doce=sweet;gentil=kind|gentle;corajoso=brave;preguiçoso=lazy;ocupado=busy",
-"Verbos":"correr=run;andar=walk;comer=eat;beber=drink;dormir=sleep;falar=speak|talk;ouvir=hear|listen;ver=see|watch;ler=read;escrever=write;cantar=sing;dançar=dance;nadar=swim;pular=jump;abrir=open;fechar=close|shut;comprar=buy;vender=sell;pensar=think;saber=know;aprender=learn;ensinar=teach;esquecer=forget;lembrar=remember;ajudar=help;perguntar=ask;responder=answer|reply;trabalhar=work;jogar=play;cozinhar=cook;dirigir=drive;voar=fly;chorar=cry;rir=laugh;esperar=wait|hope;encontrar=find|meet;perder=lose;ganhar=win|earn;começar=start|begin;terminar=finish|end",
-"Objetos":"mesa=table;cadeira=chair;livro=book;caneta=pen;lápis=pencil;chave=key;porta=door;janela=window;copo=glass|cup;garrafa=bottle;relógio=clock|watch;celular=cell phone|cellphone|phone|mobile phone|smartphone;cama=bed;travesseiro=pillow;espelho=mirror;tesoura=scissors;guarda-chuva=umbrella;mochila=backpack;carteira=wallet;óculos=glasses;faca=knife;garfo=fork;colher=spoon;prato=plate|dish;sapato=shoe;chapéu=hat;caixa=box;lâmpada=lamp|light bulb|bulb;escova de dente=toothbrush;computador=computer;teclado=keyboard;bola=ball;vela=candle;panela=pan|pot;sabonete=soap;toalha=towel",
-"Animais":"cachorro=dog;gato=cat;cavalo=horse;vaca=cow;porco=pig;galinha=chicken|hen;pato=duck;peixe=fish;pássaro=bird;rato=mouse|rat;coelho=rabbit|bunny;leão=lion;tigre=tiger;urso=bear;macaco=monkey;cobra=snake;sapo=frog|toad;tartaruga=turtle|tortoise;abelha=bee;formiga=ant;borboleta=butterfly;aranha=spider;ovelha=sheep;lobo=wolf;raposa=fox;baleia=whale;tubarão=shark;coruja=owl;girafa=giraffe;elefante=elephant",
-"Comida":"pão=bread;queijo=cheese;leite=milk;ovo=egg;arroz=rice;feijão=beans|bean;carne=meat|beef;frango=chicken;maçã=apple;laranja=orange;uva=grape|grapes;morango=strawberry;batata=potato;cenoura=carrot;cebola=onion;alho=garlic;tomate=tomato;manteiga=butter;açúcar=sugar;sal=salt;sorvete=ice cream;bolo=cake;suco=juice;água=water;café da manhã=breakfast;almoço=lunch;jantar=dinner;pimenta=pepper;cogumelo=mushroom;melancia=watermelon",
-"Corpo":"cabeça=head;olho=eye;nariz=nose;boca=mouth;orelha=ear;dente=tooth;cabelo=hair;mão=hand;braço=arm;perna=leg;pé=foot;dedo=finger|toe;joelho=knee;ombro=shoulder;pescoço=neck;costas=back;barriga=belly|stomach|tummy;coração=heart;rosto=face;lábio=lip;língua=tongue;cotovelo=elbow;unha=nail|fingernail;sobrancelha=eyebrow;queixo=chin",
-"Lugares":"casa=house|home;cozinha=kitchen;quarto=bedroom|room;banheiro=bathroom|restroom;sala de estar=living room;jardim=garden|yard;escola=school;igreja=church;praia=beach;cidade=city|town;rua=street|road;ponte=bridge;loja=store|shop;mercado=market|supermarket;biblioteca=library;aeroporto=airport;parque=park;fazenda=farm;montanha=mountain;rio=river;floresta=forest;ilha=island;escritório=office;restaurante=restaurant;hospital=hospital",
-"Cores e natureza":"vermelho=red;azul=blue;verde=green;amarelo=yellow;preto=black;branco=white;roxo=purple;rosa=pink|rose;cinza=gray|grey;marrom=brown;sol=sun;lua=moon;estrela=star;chuva=rain;neve=snow;vento=wind;nuvem=cloud;céu=sky;mar=sea|ocean;árvore=tree;flor=flower;pedra=stone|rock;fogo=fire;terra=earth|land|ground|soil;folha=leaf"
-};
-const DB=Object.fromEntries(Object.entries(W).map(([c,s])=>[c,s.split(';').map(p=>{const[pt,en]=p.split('=');return{pt,en:en.split('|'),c}})]));
-const COLORS=['#e8352c','#2b6cff','#0c9a5b','#ff8a00'];
-const SPEEDS=[['Tranquilo',12],['Normal',8],['Rápido',5]];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let cfg={names:['Jogador 1','Jogador 2'],cats:['Adjetivos','Verbos','Objetos'],speed:8,lives:3,sound:true};
-try{const s=JSON.parse(localStorage.getItem('speedenglish')||'null');if(s&&Array.isArray(s.names))cfg={...cfg,...s}}catch(e){}
-const save=()=>{try{localStorage.setItem('speedenglish',JSON.stringify(cfg))}catch(e){}};
-
-/* --- configuração --- */
-function drawSetup(){
-  $('plist').innerHTML=cfg.names.map((n,i)=>`<label class="pin"><i style="background:${COLORS[i]}"></i><input data-i="${i}" value="${esc(n)}" maxlength="16" aria-label="Nome do jogador ${i+1}">${cfg.names.length>2?`<button data-rm="${i}" aria-label="Remover jogador">×</button>`:''}</label>`).join('');
-  $('addp').hidden=cfg.names.length>=4;
-  $('cats').innerHTML=Object.keys(DB).map(c=>`<button class="chip" data-c="${c}" aria-pressed="${cfg.cats.includes(c)}">${c} <small>${DB[c].length}</small></button>`).join('');
-  $('speed').innerHTML=SPEEDS.map(([l,s])=>`<button class="chip" data-s="${s}" aria-pressed="${cfg.speed===s}">${l} <small>${s}s</small></button>`).join('');
-  $('lives').innerHTML=[1,2,3,5].map(n=>`<button class="chip" data-l="${n}" aria-pressed="${cfg.lives===n}">${n} ${n>1?'vidas':'vida'}</button>`).join('');
-  $('snd').textContent='Som: '+(cfg.sound?'ligado':'desligado');$('snd').setAttribute('aria-pressed',cfg.sound);
-}
-$('plist').addEventListener('input',e=>{if(e.target.dataset.i){cfg.names[+e.target.dataset.i]=e.target.value;save()}});
-$('plist').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){e.preventDefault();cfg.names.splice(+r.dataset.rm,1);save();drawSetup()}});
-$('addp').onclick=()=>{if(cfg.names.length<4){cfg.names.push('Jogador '+(cfg.names.length+1));save();drawSetup();$('plist').querySelectorAll('input')[cfg.names.length-1].select()}};
-$('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;cfg.cats=cfg.cats.includes(c)?cfg.cats.filter(x=>x!==c):[...cfg.cats,c];save();drawSetup()};
-$('speed').onclick=e=>{const b=e.target.closest('[data-s]');if(b){cfg.speed=+b.dataset.s;save();drawSetup()}};
-$('lives').onclick=e=>{const b=e.target.closest('[data-l]');if(b){cfg.lives=+b.dataset.l;save();drawSetup()}};
-$('snd').onclick=()=>{cfg.sound=!cfg.sound;save();drawSetup()};
-
-/* --- som --- */
-let ac;
-function beep(f,d=.12,t='sine',v=.15){if(!cfg.sound)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-const sOk=()=>{beep(660);setTimeout(()=>beep(990),90)},sBad=()=>beep(160,.25,'square',.08),sLose=()=>{beep(300,.2,'sawtooth',.1);setTimeout(()=>beep(200,.35,'sawtooth',.1),180)};
-
-/* --- comparação de respostas --- */
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z ]/g,' ').replace(/^\s*(to|a|an|the)\s+/,'').replace(/\s+/g,'');
-function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
-function check(txt,w){const t=norm(txt);if(!t)return 0;for(const e of w.en)if(norm(e)===t)return 2;for(const e of w.en){const n=norm(e);if(n.length>=6&&lev(n,t)===1)return 1}return 0}
-
-/* --- partida --- */
-let G,raf,timer;
-const heart=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3 1.7-1.8 3.1-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="${on?'#e8352c':'none'}" stroke="currentColor" stroke-width="2"/></svg>`;
-function deck(){const all=cfg.cats.flatMap(c=>DB[c]);for(let i=all.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[all[i],all[j]]=[all[j],all[i]]}return all}
-function startGame(){
-  const names=cfg.names.map((n,i)=>n.trim()||'Jogador '+(i+1));
-  if(!cfg.cats.length){$('serr').textContent='Escolha pelo menos uma categoria.';return}
-  $('serr').textContent='';
-  G={ps:names.map((n,i)=>({n,col:COLORS[i],lives:cfg.lives,pts:0,streak:0,hits:0,out:false})),deck:deck(),cur:-1,turns:0,missed:[],busy:true};
-  show('game');nextTurn();
-}
-function show(id){if(id!=='game')$('rnd').hidden=true;for(const s of['setup','game','end'])$(s).hidden=s!==id;window.scrollTo(0,0)}
-const alive=()=>G.ps.filter(p=>!p.out);
-function drawBoard(){
-  $('board').innerHTML=G.ps.map((p,i)=>`<div class="pl${i===G.cur?' now':''}${p.out?' out':''}" style="--pc:${p.col}"><b><i></i><span>${esc(p.n)}${p.out?' · fora':''}</span></b><div class="hearts" aria-label="${p.lives} vidas">${Array.from({length:cfg.lives},(_,k)=>heart(k<p.lives)).join('')}</div><div class="pts">${p.pts}</div></div>`).join('');
-}
-function roundTime(){const r=Math.floor(G.turns/Math.max(1,alive().length));return Math.max(cfg.speed*0.5,cfg.speed-r*0.4)}
-function nextTurn(){
-  if(alive().length<=(G.ps.length>1?1:0))return endGame();
-  do G.cur=(G.cur+1)%G.ps.length;while(G.ps[G.cur].out);
-  if(!G.deck.length)G.deck=deck();
-  G.word=G.deck.pop();const p=G.ps[G.cur];
-  $('turn').innerHTML=`<i style="background:${p.col}"></i>Vez de ${esc(p.n)}`;
-  drawBoard();$('stage').style.setProperty('--pc',p.col);$('rnd').hidden=false;$('rnd').textContent='Rodada '+(Math.floor(G.turns/Math.max(1,alive().length))+1);$('msg').textContent='';$('msg').className='msg';$('inp').value='';
-  $('gcat').textContent=G.word.c;$('word').textContent='';$('bar').style.transform='scaleX(1)';$('fuse').className='fuse';
-  flash(`Vez de ${esc(p.n)}<small>Prepare-se…</small>`,1100,()=>{
-    $('word').textContent=G.word.pt;G.busy=false;$('inp').focus();
-    G.total=roundTime()*1000;G.t0=performance.now();tick();
-  });
-}
-function flash(html,ms,then){const f=$('flash');f.innerHTML=html;f.hidden=false;clearTimeout(timer);timer=setTimeout(()=>{f.hidden=true;then&&then()},ms)}
-function tick(){
-  cancelAnimationFrame(raf);
-  const left=G.total-(performance.now()-G.t0),k=Math.max(0,left/G.total);
-  $('bar').style.transform=`scaleX(${k})`;$('fuse').classList.toggle('hot',k<.3);
-  if(left<=0)return miss('Tempo esgotado!');
-  raf=requestAnimationFrame(tick);
-}
-function answer(e){
-  e.preventDefault();if(G.busy)return;
-  const v=$('inp').value,r=check(v,G.word);
-  if(!v.trim())return;
-  if(!r){sBad();$('stage').classList.remove('shake');void $('stage').offsetWidth;$('stage').classList.add('shake');$('inp').select();$('msg').textContent=`“${v.trim()}” não está certo, tente de novo!`;$('msg').className='msg bad';return}
-  cancelAnimationFrame(raf);G.busy=true;
-  const p=G.ps[G.cur],left=Math.max(0,G.total-(performance.now()-G.t0));
-  p.streak++;p.hits++;
-  let pts=100+Math.round(left/G.total*100)+(p.streak>=3?50:0);if(r===1)pts=Math.round(pts/2);
-  p.pts+=pts;G.turns++;sOk();
-  $('msg').className='msg ok';
-  $('msg').textContent=r===2?`Isso! +${pts}${p.streak>=3?` (sequência de ${p.streak}!)`:''}`:`Quase! Escreve-se “${G.word.en[0]}”. +${pts}`;
-  drawBoard();timer=setTimeout(nextTurn,r===2?800:1800);
-}
-function miss(why){
-  cancelAnimationFrame(raf);G.busy=true;
-  const p=G.ps[G.cur];p.lives--;p.streak=0;G.turns++;
-  G.missed.push({w:G.word,who:p.n});
-  if(p.lives<=0)p.out=true;
-  sLose();drawBoard();
-  flash(`${esc(G.word.pt)} = ${esc(G.word.en.join(' / '))}<small>${why} ${esc(p.n)} perdeu uma vida${p.out?' e está fora!':'.'}</small>`,2200,nextTurn);
-}
-function endGame(){
-  cancelAnimationFrame(raf);clearTimeout(timer);G.busy=true;
-  const r=[...G.ps].sort((a,b)=>(b.out?0:1)-(a.out?0:1)||b.pts-a.pts);
-  const w=alive().length===1?alive()[0]:r[0];
-  $('wname').textContent=`${w.n} venceu!`;
-  $('rank').innerHTML=r.map((p,i)=>`<li><span>${i+1}. ${esc(p.n)} <small style="opacity:.7">· ${p.hits} acertos</small></span><span>${p.pts} pts</span></li>`).join('');
-  $('studyw').hidden=!G.missed.length;
-  $('study').innerHTML=G.missed.map(m=>`<tr><td>${esc(m.w.pt)}</td><td><b>${esc(m.w.en.join(' / '))}</b></td><td>${esc(m.who)}</td></tr>`).join('');
-  show('end');
-}
-$('form').onsubmit=answer;
-$('pass').onclick=()=>{if(!G.busy)miss('Passou a vez.')};
-$('quit').onclick=endGame;
-$('start').onclick=startGame;$('again').onclick=startGame;$('menu').onclick=()=>{show('setup');drawSetup()};
-drawSetup();
-}
-</script>
+<div class="toast" id="toast" hidden></div>
+<script src="words.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
